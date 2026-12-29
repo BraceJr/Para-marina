@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marina te amo</title>
+<meta name="claude:search" content="Tarjeta romántica con el mensaje Te quiero mucho Marina sobre un fondo rosa con corazones flotando. Al tocar la pantalla salen más corazones.">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 45%,#ffe3ee,#ffb3cf 55%,#ff85b3);display:grid;place-items:center;overflow:hidden;font-family:Pacifico,"Brush Script MT",cursive;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+h1{position:relative;z-index:2;margin:0;padding:0 6vw;text-align:center;font-weight:400;font-size:clamp(3rem,12vw,8rem);line-height:1.35;color:#b3124f;text-shadow:0 3px 0 #fff,0 10px 30px rgba(179,18,79,.3)}
+.c{position:fixed;pointer-events:none;line-height:1}
+.f{bottom:-10vh;animation:subir linear infinite}
+.t{z-index:3;animation:estallar 1.4s ease-out forwards}
+@keyframes subir{to{transform:translateY(-125vh) rotate(25deg)}}
+@keyframes estallar{to{transform:translate(var(--x),var(--y)) scale(1.6);opacity:0}}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #7a0b35;outline-offset:4px}
+#sobre{position:relative;z-index:2;width:min(80vw,360px);aspect-ratio:3/2;border:0;padding:0;border-radius:10px;background:#fff;box-shadow:0 18px 40px rgba(179,18,79,.35);color:#b3124f;animation:latir 2s ease-in-out infinite}
+#sobre::before{content:"";position:absolute;inset:0 0 40%;background:#ffd0e1;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0}
+#sobre b{position:absolute;left:50%;top:42%;translate:-50% -50%;font-size:3rem;font-weight:400;color:#e0115f;line-height:1}
+#sobre span{position:absolute;left:6%;right:6%;bottom:4%;font-size:clamp(.95rem,4vw,1.15rem);line-height:1.5}
+@keyframes latir{50%{scale:1.05}}
+main{position:relative;z-index:2;text-align:center}
+main p{font-size:clamp(1.6rem,6vw,2.4rem);color:#7a0b35;margin:1.5rem 0 1rem}
+.b{display:flex;gap:1.5rem;justify-content:center}
+.b button{border:0;border-radius:99px;padding:.3em 1.6em;font-size:1.5rem;background:#fff;color:#b3124f;box-shadow:0 6px 18px rgba(179,18,79,.3)}
+#si{background:#c9184a;color:#fff}
+#no{z-index:4}
+@media (prefers-reduced-motion:reduce){#sobre{animation:none}}
+@media (prefers-reduced-motion:reduce){.f{animation:none;bottom:var(--b)}.t{display:none}}
+</style>
+</head>
+<body>
+<button id="sobre"><b aria-hidden="true">&#9829;&#xFE0E;</b><span>Para Marina la fockin mejor del fockin mundo</span></button>
+<main hidden>
+<h1>Te quiero mucho Marina</h1>
+<div id="pregunta"><p>¿Me quieres?</p><div class="b"><button id="si">Sí</button><button id="no">No</button></div></div>
+<p id="final" role="status" hidden>Yo a ti más</p>
+</main>
+<script>
+const colores=['#ff2f78','#e0115f','#fff','#ff6fa5','#c9184a'];
+const azar=(a,b)=>a+Math.random()*(b-a);
+function corazon(clase){
+  const e=document.createElement('span');
+  e.className='c '+clase;
+  e.textContent='\u2665\uFE0E';
+  e.style.color=colores[Math.floor(Math.random()*colores.length)];
+  e.setAttribute('aria-hidden','true');
+  document.body.appendChild(e);
+  return e;
+}
+for(let i=0;i<34;i++){
+  const e=corazon('f'),d=azar(8,18);
+  e.style.left=azar(0,97)+'vw';
+  e.style.fontSize=azar(14,48)+'px';
+  e.style.opacity=azar(.4,.9);
+  e.style.animationDuration=d+'s';
+  e.style.animationDelay=-azar(0,d)+'s';
+  e.style.setProperty('--b',azar(2,92)+'vh');
+}
+const $=s=>document.querySelector(s);
+function lluvia(x,y,n){
+  for(let i=0;i<n;i++){
+    const e=corazon('t');
+    e.style.left=x+'px';
+    e.style.top=y+'px';
+    e.style.fontSize=azar(20,48)+'px';
+    e.style.setProperty('--x',azar(-innerWidth/2,innerWidth/2)+'px');
+    e.style.setProperty('--y',azar(-innerHeight/2,innerHeight/2)+'px');
+    setTimeout(()=>e.remove(),1500);
+  }
+}
+$('#sobre').onclick=()=>{
+  $('#sobre').hidden=true;
+  $('main').hidden=false;
+  lluvia(innerWidth/2,innerHeight/2,30);
+};
+function huir(ev){
+  ev.preventDefault();
+  const b=$('#no'),s=$('#si').getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight;
+  if(b.style.position!=='fixed'){
+    $('#si').style.marginRight=(w+24)+'px';
+  }
+  let x,y,i=0;
+  do{x=azar(12,innerWidth-w-12);y=azar(50,innerHeight-h-50);i++}
+  while(i<50&&x<s.right+30&&x+w>s.left-30&&y<s.bottom+30&&y+h>s.top-30);
+  b.style.position='fixed';
+  b.style.left=x+'px';
+  b.style.top=y+'px';
+}
+['pointerenter','pointerdown','click'].forEach(t=>$('#no').addEventListener(t,huir));
+$('#si').onclick=()=>{
+  $('#pregunta').hidden=true;
+  $('#no').hidden=true;
+  $('#final').hidden=false;
+  lluvia(innerWidth/2,innerHeight/2,60);
+};
+addEventListener('pointerdown',ev=>{
+  for(let i=0;i<12;i++){
+    const e=corazon('t');
+    e.style.left=ev.clientX+'px';
+    e.style.top=ev.clientY+'px';
+    e.style.fontSize=azar(16,36)+'px';
+    e.style.setProperty('--x',azar(-140,140)+'px');
+    e.style.setProperty('--y',azar(-180,90)+'px');
+    setTimeout(()=>e.remove(),1500);
+  }
+});
+</script>
+</body>
+</html>
