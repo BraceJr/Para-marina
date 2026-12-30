@@ -54,6 +54,9 @@ main p{font-size:clamp(1.6rem,6vw,2.4rem);color:#7a0b35;margin:1.5rem 0 1rem}
 #oculto{background:#ffd0e1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23ff5c95' opacity='.3'%3E%3Cpath id='h' d='M25 40C5 26 10 10 19 11c3 0 5 2 6 5 1-3 3-5 6-5 9-1 14 15-6 29z'/%3E%3Cpath transform='translate(60 60) scale(.7)' d='M25 40C5 26 10 10 19 11c3 0 5 2 6 5 1-3 3-5 6-5 9-1 14 15-6 29z'/%3E%3C/g%3E%3C/svg%3E")}
 #oculto p{font-size:1.7rem}
 a.btn{text-decoration:none;display:inline-block}
+#secreto{animation:latido 2.4s ease-in-out infinite;transition:transform .2s;touch-action:manipulation}
+@keyframes latido{0%,30%,100%{scale:1}8%,22%{scale:1.3}15%{scale:1.05}}
+@media (prefers-reduced-motion:reduce){#secreto{animation:none}}
 </style>
 </head>
 <body>
@@ -232,11 +235,13 @@ document.querySelector('[data-p="medidor"]').addEventListener('click',()=>{
   const n=$('#nivel');
   clearTimeout(espera);n.className='';$('#resultado').textContent='Calculando...';
   void n.offsetWidth;n.className='lleno';
-  espera=setTimeout(()=>{$('#resultado').textContent='El Yoel este está puto loco, se ha roto el medidor';},3000);
+  espera=setTimeout(()=>{$('#resultado').textContent='El Yoel este está loco, ha roto el medidor';},3000);
 });
 let toques=0;
 $('#secreto').onclick=()=>{
-  if(++toques===5){toques=0;$('#oculto').hidden=false;}
+  const lleno=++toques===5;
+  if(lleno){toques=0;$('#oculto').hidden=false;}
+  $('#secreto').style.transform='scale('+(1+toques*.35)+')';
 };
 </script>
 </body>
